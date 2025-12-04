@@ -1,45 +1,60 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NIRD Quest</title>
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <style>
+        .btn-3d {
+            transform-style: preserve-3d;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0,0,0,.25) !important;
+        }
+        .btn-3d .face {
+            transform: translateZ(4px);
+        }
+    </style>
+</head>
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+<body class="bg-gray-100 min-h-screen">
 
-        <!-- Styles -->
-        @livewireStyles
-    </head>
-    <body class="font-sans antialiased">
-        <x-banner />
+<header class="bg-white shadow">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+        <a href="{{ route('welcome') }}" class="flex items-center gap-2">
+            <img src="/logo.png" class="h-10" alt="">
+            <span class="font-bold text-lg">NIRD Quest</span>
+        </a>
 
-        <div class="min-h-screen bg-gray-100">
-            @livewire('navigation-menu')
+        <nav class="flex gap-5 text-gray-700">
+            <a href="{{ route('welcome') }}">Accueil</a>
+            <a href="{{ route('description') }}">Description</a>
 
-            <!-- Page Heading -->
-            @if (isset($header))
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endif
+            @auth
+                <a href="{{ route('quiz.score') }}">Score</a>
+                <a href="{{ route('quiz.talents') }}">Cartes</a>
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
-        </div>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button class="text-red-600">Déconnexion</button>
+                </form>
+            @else
+                <a href="{{ route('login') }}">Connexion</a>
+                <a href="{{ route('register') }}"
+                    class="text-indigo-600 font-semibold">Inscription</a>
+            @endauth
+        </nav>
+    </div>
+</header>
 
-        @stack('modals')
+<main class="container mx-auto px-4 py-10">
+    @yield('content')
+</main>
 
-        @livewireScripts
-    </body>
+</body>
 </html>
